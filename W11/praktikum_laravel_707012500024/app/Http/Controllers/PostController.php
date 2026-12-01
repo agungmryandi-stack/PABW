@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Post;
@@ -12,6 +13,10 @@ use App\Http\Requests\UpdatePostRequest;
 
 class PostController extends Controller
 {
+    public function index()
+    {
+        return response()->json(Post::latest()->get());
+    }
     // POST /api/posts - tambah artikel (boleh dengan file)
     public function store(StorePostRequest $request): JsonResponse
     {
@@ -27,6 +32,11 @@ class PostController extends Controller
         return response()->json($post, 201);
     }
 
+    public function show($id)
+    {
+        return response()->json($this->findPost($id));
+    }
+
     // PATCH /api/posts/{id} - ubah artikel
     public function update(UpdatePostRequest $request, int|string $id): JsonResponse
     {
@@ -39,7 +49,6 @@ class PostController extends Controller
             $this->deleteFile($post);
 
             $data = [...$data, ...$this->storeFile($request->file('file'))];
-
         } elseif ($request->boolean('remove_file')) {
             // Hapus lampiran tanpa mengganti
             $this->deleteFile($post);
