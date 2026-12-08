@@ -21,7 +21,7 @@ export async function apiRequest(path, options = {}) {
         });
     } catch {
         throw new Error(
-            "Tidak dapat terhubung ke server. Pastikan backend Laravel (php artisan serve) sedang berjalan.",
+            "Tidak dapat terhubung ke server. Pastikan backend NestJS (npm run start:dev) sedang berjalan.",
         );
     }
     const data = await response.json().catch(() => null);
